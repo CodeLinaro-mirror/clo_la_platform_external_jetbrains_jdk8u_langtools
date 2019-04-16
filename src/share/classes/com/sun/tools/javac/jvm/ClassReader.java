@@ -2086,7 +2086,8 @@ public class ClassReader {
         } finally {
             currentOwner = prevOwner;
         }
-        setParameters(m, type);
+        if (saveParameterNames)
+            setParameters(m, type);
         return m;
     }
 
