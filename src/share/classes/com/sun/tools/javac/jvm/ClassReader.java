@@ -2088,6 +2088,10 @@ public class ClassReader {
         }
         if (saveParameterNames)
             setParameters(m, type);
+        // clean parameter annotations and names between methods
+        parameterAnnotations = null;
+        parameterNameIndices = null;
+
         return m;
     }
 
@@ -2201,8 +2205,6 @@ public class ClassReader {
         }
         Assert.checkNull(sym.params);
         sym.params = params.toList();
-        parameterAnnotations = null;
-        parameterNameIndices = null;
     }
 
 
